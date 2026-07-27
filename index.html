@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#333333" />
+  <title>PCM Fruits · Fitxatge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="brand-card">
+      <img src="assets/logo-pcm.png" alt="PCM Fruits" class="brand-logo" />
+      <div class="brand-copy">
+        <span class="eyebrow">PCM Fruits</span>
+        <h1>FITXATGE</h1>
+        <p>Control d'entrada i sortida del personal</p>
+      </div>
+    </header>
+
+    <section class="status-card" id="connectionCard">
+      <span class="status-dot" id="connectionDot"></span>
+      <span id="connectionText">Comprovant connexió amb Supabase...</span>
+    </section>
+
+    <section class="clock-card">
+      <p id="currentDate">—</p>
+      <strong id="currentTime">--:--:--</strong>
+    </section>
+
+    <section class="fichatge-card">
+      <label for="employeeCode">Codi de treballador</label>
+      <input
+        id="employeeCode"
+        type="password"
+        inputmode="numeric"
+        autocomplete="off"
+        maxlength="12"
+        placeholder="Introdueix el teu codi"
+      />
+
+      <div class="actions">
+        <button type="button" class="btn btn-entry" id="entryBtn">
+          <span>Entrada</span>
+          <small>Iniciar jornada</small>
+        </button>
+        <button type="button" class="btn btn-exit" id="exitBtn">
+          <span>Sortida</span>
+          <small>Finalitzar jornada</small>
+        </button>
+      </div>
+
+      <p class="privacy-note">El codi s'utilitza només per identificar el treballador i no es mostra a la pantalla.</p>
+    </section>
+
+    <section class="result-card hidden" id="resultCard" aria-live="polite">
+      <div class="result-icon" id="resultIcon">✓</div>
+      <div>
+        <strong id="resultTitle">Fitxatge registrat</strong>
+        <p id="resultText"></p>
+      </div>
+    </section>
+
+    <section class="admin-card">
+      <details>
+        <summary>Accés d'administració</summary>
+        <div class="admin-login" id="adminLogin">
+          <input id="adminEmail" type="email" autocomplete="username" placeholder="Correu d'administrador" />
+          <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Contrasenya" />
+          <button type="button" class="btn btn-admin" id="adminLoginBtn">Entrar</button>
+        </div>
+
+        <div class="admin-panel hidden" id="adminPanel">
+          <div class="admin-toolbar">
+            <div>
+              <strong>Últims fitxatges</strong>
+              <p id="adminUser"></p>
+            </div>
+            <div class="toolbar-actions">
+              <button type="button" class="secondary-btn" id="refreshBtn">Actualitzar</button>
+              <button type="button" class="secondary-btn" id="exportBtn">Exportar CSV</button>
+              <button type="button" class="secondary-btn danger" id="logoutBtn">Sortir</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data i hora</th>
+                  <th>Treballador</th>
+                  <th>Tipus</th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer>PCM Fruits · Sistema de fitxatge</footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
